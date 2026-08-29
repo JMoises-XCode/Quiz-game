@@ -498,7 +498,7 @@ const LETTERS = ['A', 'B', 'C', 'D'];
 
 function renderQuestion() {
   document.getElementById('question-category').textContent = currentQuestion.category;
-  document.getElementById('question-title').textContent = currentQuestion.question || currentQuestion.title;
+  renderQuestionContent(currentQuestion.question || currentQuestion.title);
   //document.getElementById('question-text').textContent = currentQuestion.text || '';
 
   // Build shuffled answer order, but keep mapping to original index
@@ -521,6 +521,7 @@ function renderQuestion() {
     btn.appendChild(letter);
 
     const text = document.createElement('span');
+    text.className = 'answer-text';
     text.textContent = currentQuestion.answers[originalIndex];
     btn.appendChild(text);
 
@@ -534,6 +535,27 @@ function renderQuestion() {
     `Question ${usedQuestions.length} of ${total} — ${activePool.length} players remaining`;
   document.getElementById('progress-bar').style.width =
     total > 0 ? `${(usedQuestions.length / total) * 100}%` : '0%';
+}
+
+function renderQuestionContent(content) {
+  const title = document.getElementById('question-title');
+  const parts = String(content || '').split(/\n\s*\n/);
+  const prompt = parts.shift();
+  const code = parts.join('\n\n').trimEnd();
+
+  title.innerHTML = '';
+
+  const promptElement = document.createElement('span');
+  promptElement.className = 'question-prompt';
+  promptElement.textContent = prompt;
+  title.appendChild(promptElement);
+
+  if (code) {
+    const codeElement = document.createElement('pre');
+    codeElement.className = 'question-code';
+    codeElement.textContent = code;
+    title.appendChild(codeElement);
+  }
 }
 
 // ---------- WILDCARD LOGIC ----------

@@ -156,7 +156,7 @@
                     "Incorrect. The result is still a string.",
                     "Incorrect. Joining two strings with + is valid."
                 ],
-                "question": "What is the result of \"3\" + \"4\"?",
+                "question": "What is the result?\n\n\"3\" + \"4\"",
                 "text": "With strings, + concatenates rather than performs numeric addition.",
                 "title": "String Concatenation"
             },
@@ -229,7 +229,7 @@
                     "Incorrect. upper() is valid.",
                     "Incorrect. Python does not repair missing calls for you."
                 ],
-                "question": "What is the important difference between language.upper and language.upper()?",
+                "question": "What is the important difference between these expressions?\n\nlanguage.upper\nlanguage.upper()",
                 "text": "Writing a method name and calling a method are not the same thing. Parentheses matter.",
                 "title": "Calling a String Method"
             },
@@ -409,7 +409,7 @@
                     "Incorrect. The result is a Boolean, not a string.",
                     "Incorrect. >= is a valid comparison operator."
                 ],
-                "question": "What is the result of 20 >= 18?",
+                "question": "What is the result?\n\n20 >= 18",
                 "text": "Comparison expressions return Boolean values such as True or False.",
                 "title": "Comparison Operators"
             },
@@ -516,7 +516,7 @@
                     "Incorrect. Python accepts both.",
                     "Incorrect. Python accepts both."
                 ],
-                "question": "What is true about 'Python' and \"Python\"?",
+                "question": "What is true about these two expressions?\n\n'Python'\n\"Python\"",
                 "text": "Python strings can use either single or double quotation marks.",
                 "title": "Single vs. Double Quotes"
             },

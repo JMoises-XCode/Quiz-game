@@ -3238,3 +3238,43 @@ body {
   pointer-events: none;
   font-variant-numeric: tabular-nums;
 }
+
+/* ============================================
+   PYTHON QUESTION CODE BLOCKS
+   ============================================ */
+
+.question-prompt {
+  display: block;
+}
+
+.question-code {
+  width: min(100%, 760px);
+  margin: 18px auto 0;
+  padding: 16px 20px;
+  overflow-x: auto;
+  border: 1px solid #d6e0ec;
+  border-left: 5px solid var(--orange);
+  border-radius: 12px;
+  background: #eef2f6;
+  color: #102744;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: clamp(0.92rem, 1.45vw, 1.15rem);
+  font-weight: 650;
+  line-height: 1.55;
+  text-align: left;
+  white-space: pre;
+  tab-size: 4;
+}
+
+.answer-text {
+  min-width: 0;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 600px) {
+  .question-code {
+    margin-top: 14px;
+    padding: 13px 14px;
+    font-size: 0.86rem;
+  }
+}
