@@ -74,19 +74,30 @@ let wildcardCountdownInterval = null;
 const WILDCARD_MAX_SECONDS = 60;
 let questionAcceptingAnswer = false;
 
-// Generated avatar set (SVG data URIs, bitcoin-themed colors)
-const AVATAR_COLORS = ['#F7931A','#2DB7F5','#9B59B6','#2ecc71','#e74c3c','#f1c40f','#1abc9c','#e67e22','#3498db','#fd79a8'];
-const AVATAR_EMOJIS = ['🧑','👩','👨','🧔','👱','👩‍🦰','👨‍🦱','🧑‍🦳','👩‍🦳','🧓'];
-
-function generateAvatar(index) {
-  const color = AVATAR_COLORS[index % AVATAR_COLORS.length];
-  const emoji = AVATAR_EMOJIS[index % AVATAR_EMOJIS.length];
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100">
-    <circle cx="50" cy="50" r="50" fill="${color}"/>
-    <text x="50%" y="55%" font-size="50" text-anchor="middle" dominant-baseline="middle">${emoji}</text>
-  </svg>`;
-  return 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svg)));
-}
+// Project avatar assets. The stored participant value remains a regular image src.
+const AVATAR_PROFILES = [
+  { name: 'Anonymous Satoshi', src: 'assets/avatars/satoshi.png' },
+  { name: 'Cypherpunk Cryptographer', src: 'assets/avatars/cypherpunk.png' },
+  { name: 'Bitcoin Moon Explorer', src: 'assets/avatars/bitcoin-moon.png' },
+  { name: 'Hacker Monk', src: 'assets/avatars/hacker-monk.png' },
+  { name: 'Sovereign Node Operator', src: 'assets/avatars/node-operator.png' },
+  { name: 'Masked Cypherpunk', src: 'assets/avatars/masked-cypherpunk.png' },
+  { name: 'Cryptography Researcher', src: 'assets/avatars/cryptography-researcher.png' },
+  { name: 'Lightning Network Runner', src: 'assets/avatars/lightning-runner.png' },
+  { name: 'Digital Sovereign', src: 'assets/avatars/digital-sovereign.png' },
+  { name: 'Anonymous Miner', src: 'assets/avatars/anonymous-miner.png' },
+  { name: 'Timechain Guardian', src: 'assets/avatars/timechain-guardian.png' },
+  { name: 'Proof-of-Work Engineer', src: 'assets/avatars/proof-of-work-engineer.png' },
+  { name: 'Orbital Node Pilot', src: 'assets/profiles/profile1.png' },
+  { name: 'Block Phantom', src: 'assets/profiles/profile2.png' },
+  { name: 'Bitcoin Sentinel', src: 'assets/profiles/profile3.png' },
+  { name: 'Hashrate Miner', src: 'assets/profiles/profile4.png' },
+  { name: 'Genesis Coder', src: 'assets/profiles/profile5.png' },
+  { name: 'Node Architect', src: 'assets/profiles/profile6.png' },
+  { name: 'Cold Storage Samurai', src: 'assets/profiles/profile7.png' },
+  { name: 'Timechain Wizard', src: 'assets/profiles/profile8.png' },
+  { name: 'Lightning Rider', src: 'assets/profiles/profile9.png' }
+];
 
 // ---------- DOM REFS ----------
 const screens = {
@@ -138,23 +149,40 @@ const participantsList = document.getElementById('participants-list');
 const playerCountBadge = document.getElementById('player-count-badge');
 const btnStart = document.getElementById('btn-start');
 const setupWarning = document.getElementById('setup-warning');
+const playersEmptyState = document.getElementById('players-empty-state');
+const timeLimitInput = document.getElementById('input-time-limit');
+const btnTimeDecrease = document.getElementById('btn-time-decrease');
+const btnTimeIncrease = document.getElementById('btn-time-increase');
+const avatarCountLabel = document.getElementById('avatar-count');
 
 let selectedAvatarIndex = 0;
 
 // Build avatar picker options
 function buildAvatarPicker() {
   avatarPicker.innerHTML = '';
-  for (let i = 0; i < AVATAR_COLORS.length; i++) {
+  avatarCountLabel.textContent = `${AVATAR_PROFILES.length} encrypted profiles`;
+  AVATAR_PROFILES.forEach((profile, i) => {
+    const option = document.createElement('button');
+    option.type = 'button';
+    option.className = 'avatar-option' + (i === selectedAvatarIndex ? ' selected' : '');
+    option.dataset.index = i;
+    option.title = profile.name;
+    option.setAttribute('aria-label', `Choose ${profile.name}`);
+    option.setAttribute('aria-pressed', i === selectedAvatarIndex ? 'true' : 'false');
+
     const img = document.createElement('img');
-    img.className = 'avatar-option' + (i === selectedAvatarIndex ? ' selected' : '');
-    img.src = generateAvatar(i);
-    img.dataset.index = i;
-    img.addEventListener('click', () => {
+    img.className = 'avatar-image';
+    img.src = profile.src;
+    img.alt = '';
+    img.draggable = false;
+    option.appendChild(img);
+
+    option.addEventListener('click', () => {
       selectedAvatarIndex = i;
       buildAvatarPicker();
     });
-    avatarPicker.appendChild(img);
-  }
+    avatarPicker.appendChild(option);
+  });
 }
 buildAvatarPicker();
 
@@ -169,7 +197,7 @@ btnAddParticipant.addEventListener('click', () => {
   participants.push({
     id: nextId++,
     name: name,
-    avatar: generateAvatar(selectedAvatarIndex),
+    avatar: AVATAR_PROFILES[selectedAvatarIndex].src,
     active: true,
     lives: 3
   });
@@ -177,7 +205,7 @@ btnAddParticipant.addEventListener('click', () => {
   initPlayerWildcards(newId);
   inputName.value = '';
   // cycle to next avatar for variety
-  selectedAvatarIndex = (selectedAvatarIndex + 1) % AVATAR_COLORS.length;
+  selectedAvatarIndex = (selectedAvatarIndex + 1) % AVATAR_PROFILES.length;
   buildAvatarPicker();
   renderParticipants();
 });
@@ -191,6 +219,26 @@ function flashWarning(msg) {
   setTimeout(() => { if (setupWarning.textContent === msg) setupWarning.textContent = ''; }, 2500);
 }
 
+function normalizeTimeLimit(value) {
+  const min = Number(timeLimitInput.min) || 10;
+  const max = Number(timeLimitInput.max) || 300;
+  const step = Number(timeLimitInput.step) || 5;
+  const parsed = Number(value);
+  const safeValue = Number.isFinite(parsed) ? parsed : 90;
+  return Math.min(max, Math.max(min, Math.round(safeValue / step) * step));
+}
+
+function adjustTimeLimit(direction) {
+  const step = Number(timeLimitInput.step) || 5;
+  timeLimitInput.value = normalizeTimeLimit(Number(timeLimitInput.value) + (step * direction));
+}
+
+btnTimeDecrease.addEventListener('click', () => adjustTimeLimit(-1));
+btnTimeIncrease.addEventListener('click', () => adjustTimeLimit(1));
+timeLimitInput.addEventListener('change', () => {
+  timeLimitInput.value = normalizeTimeLimit(timeLimitInput.value);
+});
+
 function renderParticipants() {
   participantsList.innerHTML = '';
   participants.forEach(p => {
@@ -199,6 +247,7 @@ function renderParticipants() {
 
     const img = document.createElement('img');
     img.src = p.avatar;
+    img.alt = `${p.name} avatar`;
     row.appendChild(img);
 
     const name = document.createElement('div');
@@ -209,8 +258,12 @@ function renderParticipants() {
     const removeBtn = document.createElement('button');
     removeBtn.className = 'btn-remove';
     removeBtn.textContent = '✕';
+    removeBtn.type = 'button';
+    removeBtn.title = `Remove ${p.name}`;
+    removeBtn.setAttribute('aria-label', `Remove ${p.name}`);
     removeBtn.addEventListener('click', () => {
       participants = participants.filter(x => x.id !== p.id);
+      delete playerWildcardUsed[p.id];
       renderParticipants();
     });
     row.appendChild(removeBtn);
@@ -220,6 +273,7 @@ function renderParticipants() {
 
   playerCountBadge.textContent = participants.length;
   btnStart.disabled = participants.length < 2;
+  playersEmptyState.classList.toggle('hidden', participants.length > 0);
 }
 
 renderParticipants(); // initial empty render
@@ -388,7 +442,7 @@ function completeActiveBlock(isCorrect, player, statusOverride = null) {
 
 function startGame() {
   // Read time limit from setup screen
-  const timeLimitInput = document.getElementById('input-time-limit');
+  timeLimitInput.value = normalizeTimeLimit(timeLimitInput.value);
   const parsedTime = parseInt(timeLimitInput ? timeLimitInput.value : '90', 10);
   BASE_TIME_LIMIT = (isNaN(parsedTime) || parsedTime < 10) ? 90 : parsedTime;
   currentTimeLimit = BASE_TIME_LIMIT;

@@ -4,40 +4,98 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Sovereignty Challenge</title>
-<link rel="stylesheet" href="style.css?v=python-code-layout-1">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css?v=lobby-sovereignty-v1">
 <link rel="stylesheet" href="assets/visuals/quiz-asset-rail.css?v=15">
+<link rel="stylesheet" href="assets/lobby/lobby.css?v=3">
 </head>
 <body>
 
 <!-- ============ SETUP SCREEN ============ -->
 <section id="screen-setup" class="screen active">
-  <div class="container">
-    <h1 class="event-title">⚡ THE SOVEREIGNTY CHALLENGE ⚡</h1>
-    <p class="event-subtitle">Bitcoin Trivia Showdown — Only one will achieve Sovereignty</p>
-
-    <div class="setup-grid">
-      <div class="add-participant-card">
-        <h2>Add Participant</h2>
-        <input type="text" id="input-name" placeholder="Participant name" maxlength="20">
-        <div class="avatar-picker" id="avatar-picker"></div>
-        <button id="btn-add-participant" class="btn btn-primary">Add Player</button>
-
-        <div class="time-limit-row">
-          <label for="input-time-limit">⏱ Tiempo por pregunta (segundos)</label>
-          <input type="number" id="input-time-limit" value="90" min="10" max="300" step="5">
-          <span class="time-hint">-15% cada ronda</span>
-        </div>
-      </div>
-
-      <div class="participants-card">
-        <h2>Players <span id="player-count-badge" class="badge">0</span></h2>
-        <div id="participants-list" class="participants-list"></div>
-      </div>
+  <div class="lobby-atmosphere" aria-hidden="true">
+    <div class="lobby-vignette"></div>
+    <div class="lobby-circuit circuit-left"></div>
+    <div class="lobby-circuit circuit-right"></div>
+    <div class="lobby-fog fog-one"></div>
+    <div class="lobby-fog fog-two"></div>
+    <div class="lobby-particles">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
     </div>
+  </div>
+
+  <div class="container lobby-shell">
+    <header class="lobby-header">
+      <div class="lobby-kicker"><span></span> Sovereignty Protocol // Genesis Gate <span></span></div>
+      <h1 class="event-title">THE SOVEREIGNTY CHALLENGE</h1>
+      <p class="event-subtitle">Bitcoin Trivia Showdown — Only one will achieve Sovereignty</p>
+    </header>
+
+    <main class="setup-grid" aria-label="Challenge lobby">
+      <section class="add-participant-card lobby-panel" aria-labelledby="add-participant-title">
+        <div class="panel-heading">
+          <div>
+            <span class="panel-index">01 // IDENTITY</span>
+            <h2 id="add-participant-title">Add Participant</h2>
+          </div>
+          <span class="panel-sigil" aria-hidden="true">₿</span>
+        </div>
+
+        <label class="field-label" for="input-name">Participant name</label>
+        <input type="text" id="input-name" placeholder="Enter participant name..." maxlength="20" autocomplete="off">
+
+        <div class="avatar-selector-heading">
+          <span class="field-label">Choose identity</span>
+          <span id="avatar-count" class="avatar-count">21 encrypted profiles</span>
+        </div>
+        <div class="avatar-picker" id="avatar-picker" aria-label="Choose an avatar"></div>
+
+        <div class="participant-actions">
+          <button id="btn-add-participant" class="btn btn-primary btn-add-player" type="button">
+            <span aria-hidden="true">＋</span> Add Player
+          </button>
+
+          <div class="time-limit-row">
+            <div class="timer-artifact-label">
+              <span class="timer-hourglass" aria-hidden="true"></span>
+              <span>Question time</span>
+            </div>
+            <div class="timer-stepper">
+              <button id="btn-time-decrease" class="timer-step-btn" type="button" aria-label="Reduce question time">−</button>
+              <input type="number" id="input-time-limit" value="90" min="10" max="300" step="5" aria-label="Question time in seconds">
+              <button id="btn-time-increase" class="timer-step-btn" type="button" aria-label="Increase question time">＋</button>
+            </div>
+            <span class="time-hint">−15% each round</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="participants-card lobby-panel" aria-labelledby="current-players-title">
+        <div class="panel-heading players-heading">
+          <div>
+            <span class="panel-index">02 // CONTENDERS</span>
+            <h2 id="current-players-title">Current Players</h2>
+          </div>
+          <span id="player-count-badge" class="badge" aria-label="Player count">0</span>
+        </div>
+        <div class="players-rule" aria-hidden="true"><span></span><i></i><span></span></div>
+        <div id="participants-list" class="participants-list"></div>
+        <div id="players-empty-state" class="players-empty-state">
+          <div class="empty-node" aria-hidden="true"><span>₿</span></div>
+          <strong>Awaiting challengers</strong>
+          <p>Select an identity and register at least two participants to unlock the gate.</p>
+        </div>
+      </section>
+    </main>
 
     <div class="start-bar">
-      <span id="setup-warning" class="warning"></span>
-      <button id="btn-start" class="btn btn-start">🚀 START CHALLENGE</button>
+      <span id="setup-warning" class="warning" role="status" aria-live="polite"></span>
+      <button id="btn-start" class="btn btn-start" type="button">
+        <span class="start-rune" aria-hidden="true">₿</span>
+        <span class="start-copy"><small>Initialize protocol</small>START CHALLENGE</span>
+        <span class="start-arrow" aria-hidden="true">›</span>
+      </button>
     </div>
   </div>
 </section>
@@ -67,7 +125,7 @@
       <!-- Spotlight participant -->
       <div class="spotlight">
         <div class="spotlight-glow"></div>
-        <img id="spotlight-avatar" class="spotlight-avatar" src="" alt="">
+        <img id="spotlight-avatar" class="spotlight-avatar" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="">
         <div class="spotlight-name" id="spotlight-name">Player Name</div>
         <div class="spotlight-lives" id="spotlight-lives"></div>
       </div>
@@ -151,7 +209,7 @@
 <!-- ============ ELIMINATION SCREEN ============ -->
 <section id="screen-elimination" class="screen">
   <div class="elimination-box">
-    <img id="elim-avatar" class="elim-avatar" src="" alt="">
+    <img id="elim-avatar" class="elim-avatar" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="">
     <div class="elim-name" id="elim-name">Player</div>
     <div class="elim-text">ELIMINATED</div>
     <div class="elim-continue-wrap">
@@ -165,7 +223,7 @@
   <canvas id="confetti-canvas"></canvas>
   <div class="winner-box">
     <h1 class="winner-title">🏆 Sovereignty Challenge Winner 🏆</h1>
-    <img id="winner-avatar" class="winner-avatar" src="" alt="">
+    <img id="winner-avatar" class="winner-avatar" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="">
     <h2 id="winner-name" class="winner-name">Player Name</h2>
     <p class="winner-congrats">Congratulations!</p>
     <p class="winner-prize">You have won a Jade Hardware Wallet 🔐</p>
@@ -180,6 +238,6 @@
 <audio id="snd-winner" src="assets/sounds/winner.mp3" preload="auto"></audio>
 <audio id="snd-elim" src="assets/sounds/elimination.mp3" preload="auto"></audio>
 
-<script src="script.js?v=python-code-layout-1"></script>
+<script src="script.js?v=lobby-sovereignty-v1"></script>
 </body>
 </html>
