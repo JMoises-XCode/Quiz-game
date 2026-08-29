@@ -233,7 +233,7 @@ btnStart.addEventListener('click', () => {
 
 async function loadQuestions() {
   try {
-    const res = await fetch('questions.json');
+    const res = await fetch('py-questions.json');
     const data = await res.json();
     questionPool = [];
 
