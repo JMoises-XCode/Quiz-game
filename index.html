@@ -72,10 +72,14 @@
         <div class="spotlight-lives" id="spotlight-lives"></div>
       </div>
 
-      <!-- Wildcard Button (top-right) -->
+      <!-- Wildcard Buttons (fixed, top-right) -->
       <div id="wildcard-container" class="wildcard-container">
-        <button id="btn-wildcard" class="btn-wildcard" title="Usar comodín: ver el contexto de la pregunta">
+        <button id="btn-wildcard" class="btn-wildcard" type="button" title="Usar pista: ver el contexto de la pregunta">
           <span class="wildcard-icon">🃏</span>
+          <span class="wildcard-label">Pista</span>
+        </button>
+        <button id="btn-fifty-fifty" class="btn-wildcard btn-fifty-fifty" type="button" title="Usar comodín 50/50: eliminar dos respuestas incorrectas">
+          <span class="wildcard-icon fifty-fifty-icon">50/50</span>
           <span class="wildcard-label">Comodín</span>
         </button>
       </div>
@@ -176,6 +180,6 @@
 <audio id="snd-winner" src="assets/sounds/winner.mp3" preload="auto"></audio>
 <audio id="snd-elim" src="assets/sounds/elimination.mp3" preload="auto"></audio>
 
-<script src="script.js?v=fifo-visual-order-2"></script>
+<script src="script.js?v=fifty-fifty-1"></script>
 </body>
 </html>

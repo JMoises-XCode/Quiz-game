@@ -38,9 +38,13 @@ const WILDCARD_TYPES = {
     label: 'Comodín',
     icon: '🃏',
     description: 'Muestra el texto completo de la pregunta'
+  },
+  fifty_fifty: {
+    id: 'fifty_fifty',
+    label: '50/50',
+    icon: '✂️',
+    description: 'Elimina dos respuestas incorrectas'
   }
-  // Future wildcards can be added here:
-  // fifty_fifty: { id: 'fifty_fifty', label: '50/50', icon: '✂️', description: 'Elimina dos respuestas incorrectas' },
 };
 
 // Per-player wildcard usage state: { playerId: { wildcardId: boolean } }
@@ -68,6 +72,7 @@ function markWildcardUsed(playerId, wildcardId) {
 let wildcardShownThisRound = false;
 let wildcardCountdownInterval = null;
 const WILDCARD_MAX_SECONDS = 60;
+let questionAcceptingAnswer = false;
 
 // Generated avatar set (SVG data URIs, bitcoin-themed colors)
 const AVATAR_COLORS = ['#F7931A','#2DB7F5','#9B59B6','#2ecc71','#e74c3c','#f1c40f','#1abc9c','#e67e22','#3498db','#fd79a8'];
@@ -233,7 +238,7 @@ btnStart.addEventListener('click', () => {
 
 async function loadQuestions() {
   try {
-    const res = await fetch('py-questions.json');
+    const res = await fetch('py-question.json');
     const data = await res.json();
     questionPool = [];
 
@@ -451,10 +456,11 @@ function nextRound() {
   if (!currentQuestion) return; // double check guard
 
   wildcardShownThisRound = false; // reset for new round
+  questionAcceptingAnswer = true;
   renderSpotlight();
   renderQuestion();
   renderSidebar();
-  updateWildcardButton();
+  updateWildcardButtons();
   startTimer();
 }
 
@@ -532,21 +538,43 @@ function renderQuestion() {
 
 // ---------- WILDCARD LOGIC ----------
 
+function updateWildcardButtons() {
+  updateWildcardButton();
+  updateFiftyFiftyButton();
+}
+
 function updateWildcardButton() {
   const btn = document.getElementById('btn-wildcard');
-  if (!btn || !currentPlayer) return;
+  if (!btn) return;
 
-  const available = hasWildcardAvailable(currentPlayer.id, 'question_context') &&
+  const available = currentPlayer &&
+                    questionAcceptingAnswer &&
+                    hasWildcardAvailable(currentPlayer.id, 'question_context') &&
                     !wildcardShownThisRound;
 
   btn.disabled = !available;
   btn.title = available
     ? 'Usar comodín: ver el texto completo de la pregunta'
-    : 'Comodín ya utilizado';
+    : 'Pista no disponible para este participante';
+}
+
+function updateFiftyFiftyButton() {
+  const btn = document.getElementById('btn-fifty-fifty');
+  if (!btn) return;
+
+  const available = currentPlayer &&
+                    questionAcceptingAnswer &&
+                    hasWildcardAvailable(currentPlayer.id, 'fifty_fifty');
+
+  btn.disabled = !available;
+  btn.title = available
+    ? 'Usar comodín 50/50: eliminar dos respuestas incorrectas'
+    : 'Comodín 50/50 no disponible para este participante';
 }
 
 function openWildcardModal() {
   if (!currentPlayer || !currentQuestion) return;
+  if (!questionAcceptingAnswer) return;
   if (!hasWildcardAvailable(currentPlayer.id, 'question_context')) return;
   if (wildcardShownThisRound) return;
 
@@ -569,6 +597,50 @@ function openWildcardModal() {
 
   // Start wildcard auto-close countdown
   startWildcardCountdown();
+}
+
+function useFiftyFifty() {
+  if (!currentPlayer || !currentQuestion || !questionAcceptingAnswer) return;
+  if (!hasWildcardAvailable(currentPlayer.id, 'fifty_fifty')) return;
+
+  const incorrectButtons = Array.from(document.querySelectorAll('.answer-btn'))
+    .filter(btn => Number(btn.dataset.originalIndex) !== 0);
+  if (incorrectButtons.length < 2) return;
+
+  markWildcardUsed(currentPlayer.id, 'fifty_fifty');
+  updateFiftyFiftyButton();
+  shuffleArray(incorrectButtons);
+
+  incorrectButtons.slice(0, 2).forEach((btn, index) => {
+    btn.disabled = true;
+    btn.setAttribute('aria-hidden', 'true');
+
+    if (typeof btn.animate === 'function') {
+      const animation = btn.animate([
+        { opacity: 1, transform: 'scale(1)', filter: 'blur(0)' },
+        { opacity: 0, transform: `scale(0.72) rotate(${index === 0 ? -3 : 3}deg)`, filter: 'blur(5px)' }
+      ], { duration: 280, easing: 'ease-in', fill: 'forwards' });
+      animation.addEventListener('finish', () => btn.classList.add('fifty-fifty-eliminated'));
+    } else {
+      btn.classList.add('fifty-fifty-eliminated');
+    }
+  });
+
+  showFiftyFiftyNotice();
+}
+
+function showFiftyFiftyNotice() {
+  const previousNotice = document.querySelector('.fifty-fifty-notice');
+  if (previousNotice) previousNotice.remove();
+
+  const notice = document.createElement('div');
+  notice.className = 'fifty-fifty-notice';
+  notice.setAttribute('role', 'status');
+  notice.textContent = '✂️ 50/50 activado: quedan dos opciones';
+  document.getElementById('screen-game').appendChild(notice);
+
+  setTimeout(() => notice.classList.add('fading'), 1700);
+  setTimeout(() => notice.remove(), 2200);
 }
 
 function startWildcardCountdown() {
@@ -644,6 +716,7 @@ function closeWildcardModal() {
 
 // Wildcard button click
 document.getElementById('btn-wildcard').addEventListener('click', openWildcardModal);
+document.getElementById('btn-fifty-fifty').addEventListener('click', useFiftyFifty);
 
 // Close wildcard modal
 document.getElementById('btn-close-wildcard').addEventListener('click', closeWildcardModal);
@@ -676,6 +749,8 @@ function updateTimerUI() {
 }
 
 function onTimeUp() {
+  questionAcceptingAnswer = false;
+  updateWildcardButtons();
   enableAnswerButtons(false);
   //playSound('snd-incorrect');
 
@@ -699,8 +774,12 @@ function enableAnswerButtons(enabled) {
 
 // ---------- ANSWER HANDLING ----------
 function handleAnswer(originalIndex, btnEl) {
+  if (!questionAcceptingAnswer) return;
+
+  questionAcceptingAnswer = false;
   clearInterval(timerInterval);
   enableAnswerButtons(false);
+  updateWildcardButtons();
 
   const isCorrect = originalIndex === 0; // index 0 is always correct per data convention
   const feedback = currentQuestion.feedback[originalIndex];
