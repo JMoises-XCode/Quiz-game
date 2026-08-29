@@ -52,4 +52,6 @@ Reemplázalos con tus propios audios (mismos nombres) para activar sonido real.
 
 ## Avatares
 
-Los avatares se generan automáticamente con SVG (círculos de colores + emoji), no necesitas subir imágenes. Si quieres usar imágenes propias, modifica la función `generateAvatar()` en `script.js`.
+El lobby utiliza 21 retratos Bitcoin/cypherpunk almacenados en `assets/avatars/` y `assets/profiles/`. La lista y los nombres accesibles se configuran en `AVATAR_PROFILES`, dentro de `script.js`.
+
+Los estilos aislados del lobby están en `assets/lobby/lobby.css`.

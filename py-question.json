@@ -1,0 +1,542 @@
+{
+    "PythonBasics": {
+        "title": "Python: The Basics",
+        "questions": {
+            "validComment": {
+                "answers": [
+                    "# This is a comment",
+                    "// This is a comment",
+                    "<!-- This is a comment -->",
+                    "** This is a comment"
+                ],
+                "feedback": [
+                    "Correct. Python comments begin with #.",
+                    "Incorrect. // is not Python comment syntax.",
+                    "Incorrect. That is HTML syntax.",
+                    "Incorrect. ** does not begin a Python comment."
+                ],
+                "question": "Which line is a valid Python comment?",
+                "text": "Python uses # for a single-line comment. Everything after # on that line is ignored.",
+                "title": "Comments in Python"
+            },
+            "printHello": {
+                "answers": [
+                    "print(\"Hello\")",
+                    "Print(\"Hello\")",
+                    "print[\"Hello\"]",
+                    "console.log(\"Hello\")"
+                ],
+                "feedback": [
+                    "Correct. print() displays a value.",
+                    "Incorrect. Python is case-sensitive.",
+                    "Incorrect. print() uses parentheses.",
+                    "Incorrect. That is JavaScript syntax."
+                ],
+                "question": "Which instruction correctly displays the word \"Hello\"?",
+                "text": "The built-in print() function displays information in the console. Its name is lowercase.",
+                "title": "Using print()"
+            },
+            "caseSensitive": {
+                "answers": [
+                    "They are two different variables",
+                    "They are always the same variable",
+                    "Python converts both names to lowercase",
+                    "Capital letters are not allowed in variable names"
+                ],
+                "feedback": [
+                    "Correct. age and Age are different identifiers.",
+                    "Incorrect. Capitalization matters.",
+                    "Incorrect. Python does not rename variables automatically.",
+                    "Incorrect. Capitals are allowed."
+                ],
+                "question": "What happens if a program has variables named age and Age?",
+                "text": "Python is case-sensitive, so changing uppercase and lowercase letters changes the identifier.",
+                "title": "Case Sensitivity"
+            },
+            "validVariable": {
+                "answers": [
+                    "student_name = \"Ana\"",
+                    "2students = \"Ana\"",
+                    "student-name = \"Ana\"",
+                    "student name = \"Ana\""
+                ],
+                "feedback": [
+                    "Correct. Underscores are valid in variable names.",
+                    "Incorrect. A variable cannot begin with a number.",
+                    "Incorrect. A hyphen is treated as subtraction.",
+                    "Incorrect. Variable names cannot contain spaces."
+                ],
+                "question": "Which is a valid variable assignment?",
+                "text": "Variable names may use letters, numbers and underscores, but cannot start with a number or contain spaces or hyphens.",
+                "title": "Valid Variable Names"
+            },
+            "assignmentOperator": {
+                "answers": [
+                    "x = 5",
+                    "x == 5",
+                    "5 = x",
+                    "x === 5"
+                ],
+                "feedback": [
+                    "Correct. = assigns a value.",
+                    "Incorrect. == compares values.",
+                    "Incorrect. A literal cannot receive a variable this way.",
+                    "Incorrect. === is not Python's equality operator."
+                ],
+                "question": "Which line assigns the value 5 to x?",
+                "text": "A single = assigns. Two equals signs, ==, compare.",
+                "title": "Assignment vs. Comparison"
+            }
+        }
+    },
+    "VariablesAndTypes": {
+        "title": "Variables and Data Types",
+        "questions": {
+            "numberVsString": {
+                "answers": [
+                    "25 is an integer and \"25\" is a string",
+                    "They are exactly the same",
+                    "Both are integers",
+                    "Both are strings"
+                ],
+                "feedback": [
+                    "Correct. Quotes make \"25\" text.",
+                    "Incorrect. Their types are different.",
+                    "Incorrect. \"25\" is a string.",
+                    "Incorrect. 25 without quotes is an integer."
+                ],
+                "question": "What is the difference between 25 and \"25\"?",
+                "text": "Digits inside quotes are text. Digits without quotes can represent numeric values.",
+                "title": "Numbers vs. Strings"
+            },
+            "booleanTrue": {
+                "answers": [
+                    "True",
+                    "\"True\"",
+                    "true",
+                    "\"true\""
+                ],
+                "feedback": [
+                    "Correct. True is a Boolean value.",
+                    "Incorrect. Quotes make it a string.",
+                    "Incorrect. Python uses capital T in True.",
+                    "Incorrect. This is a string."
+                ],
+                "question": "Which option is a Boolean value in Python?",
+                "text": "Python Boolean values are True and False, with capital first letters and no quotes.",
+                "title": "Boolean Values"
+            },
+            "reassignment": {
+                "answers": [
+                    "Python",
+                    "10",
+                    "name",
+                    "It causes an error"
+                ],
+                "feedback": [
+                    "Correct. The second assignment replaces the first value.",
+                    "Incorrect. 10 was replaced.",
+                    "Incorrect. print(name) prints the stored value.",
+                    "Incorrect. Variables may be reassigned."
+                ],
+                "question": "What is printed?\n\nname = 10\nname = \"Python\"\nprint(name)",
+                "text": "A variable can receive a new value. The newest assignment is the current value.",
+                "title": "Reassigning Variables"
+            },
+            "stringConcatenation": {
+                "answers": [
+                    "\"34\"",
+                    "7",
+                    "34 as an integer",
+                    "It causes an error"
+                ],
+                "feedback": [
+                    "Correct. Two strings joined with + are concatenated.",
+                    "Incorrect. Python does not automatically convert them to numbers.",
+                    "Incorrect. The result is still a string.",
+                    "Incorrect. Joining two strings with + is valid."
+                ],
+                "question": "What is the result?\n\n\"3\" + \"4\"",
+                "text": "With strings, + concatenates rather than performs numeric addition.",
+                "title": "String Concatenation"
+            },
+            "mixedTypes": {
+                "answers": [
+                    "It causes a TypeError",
+                    "\"Age: 20\"",
+                    "\"Age: \" + \"20\"",
+                    "20"
+                ],
+                "feedback": [
+                    "Correct. A string and integer cannot be directly joined with +.",
+                    "Incorrect. You need conversion, format(), or an f-string.",
+                    "Incorrect. age is an integer.",
+                    "Incorrect. The expression fails before printing."
+                ],
+                "question": "What happens?\n\nage = 20\nprint(\"Age: \" + age)",
+                "text": "Python does not automatically concatenate a string and an integer with +. An f-string such as f\"Age: {age}\" works.",
+                "title": "Mixing Strings and Numbers"
+            }
+        }
+    },
+    "Strings": {
+        "title": "Working with Strings",
+        "questions": {
+            "apostropheQuotes": {
+                "answers": [
+                    "message = \"I'm learning Python\"",
+                    "message = 'I'm learning Python'",
+                    "message = \"I'm learning Python'",
+                    "message = I'm learning Python"
+                ],
+                "feedback": [
+                    "Correct. Double quotes outside allow the apostrophe inside.",
+                    "Incorrect. The apostrophe closes the string too early.",
+                    "Incorrect. Opening and closing quotes do not match.",
+                    "Incorrect. Text needs quotation marks."
+                ],
+                "question": "Which line correctly stores the text: I'm learning Python",
+                "text": "Single and double quotes can create strings. Choosing the outside quote carefully avoids conflicts with apostrophes.",
+                "title": "Choosing Quotation Marks"
+            },
+            "upper": {
+                "answers": [
+                    "\"PYTHON\"",
+                    "\"Python\"",
+                    "\"python.upper\"",
+                    "It causes an error"
+                ],
+                "feedback": [
+                    "Correct. upper() returns an uppercase string.",
+                    "Incorrect. upper() changes the returned text.",
+                    "Incorrect. The method is called because () is present.",
+                    "Incorrect. upper() is valid for strings."
+                ],
+                "question": "What is printed?\n\nlanguage = \"Python\"\nprint(language.upper())",
+                "text": "The upper() method returns a version of the string with letters converted to uppercase.",
+                "title": "Using upper()"
+            },
+            "upperParentheses": {
+                "answers": [
+                    "language.upper refers to the method; language.upper() calls it",
+                    "Both always return PYTHON",
+                    "language.upper() is invalid",
+                    "Python automatically adds missing parentheses"
+                ],
+                "feedback": [
+                    "Correct. Parentheses actually call the method.",
+                    "Incorrect. Without (), the method is not called.",
+                    "Incorrect. upper() is valid.",
+                    "Incorrect. Python does not repair missing calls for you."
+                ],
+                "question": "What is the important difference between these expressions?\n\nlanguage.upper\nlanguage.upper()",
+                "text": "Writing a method name and calling a method are not the same thing. Parentheses matter.",
+                "title": "Calling a String Method"
+            },
+            "fString": {
+                "answers": [
+                    "Hello Ana",
+                    "Hello {name}",
+                    "Hello name",
+                    "It causes an error"
+                ],
+                "feedback": [
+                    "Correct. The f-string inserts Ana.",
+                    "Incorrect. That would happen without the f prefix.",
+                    "Incorrect. The value is inserted, not the identifier name.",
+                    "Incorrect. This is valid f-string syntax."
+                ],
+                "question": "What is printed?\n\nname = \"Ana\"\nprint(f\"Hello {name}\")",
+                "text": "An f before the opening quote creates an f-string. Expressions inside { } are inserted into the text.",
+                "title": "Basic f-Strings"
+            },
+            "missingF": {
+                "answers": [
+                    "Hello {name}",
+                    "Hello Ana",
+                    "Hello name",
+                    "It causes a syntax error"
+                ],
+                "feedback": [
+                    "Correct. Without f, the braces are ordinary text.",
+                    "Incorrect. Variable substitution requires the f prefix.",
+                    "Incorrect. The braces remain too.",
+                    "Incorrect. Braces may appear inside a normal string."
+                ],
+                "question": "What is printed?\n\nname = \"Ana\"\nprint(\"Hello {name}\")",
+                "text": "Curly braces do not substitute variables by themselves. The string must be an f-string.",
+                "title": "The Missing f"
+            }
+        }
+    },
+    "ListsAndTuples": {
+        "title": "Lists and Tuples",
+        "questions": {
+            "listSyntax": {
+                "answers": [
+                    "[\"red\", \"blue\", \"green\"]",
+                    "(\"red\", \"blue\", \"green\")",
+                    "{\"red\", \"blue\", \"green\"}",
+                    "<\"red\", \"blue\", \"green\">"
+                ],
+                "feedback": [
+                    "Correct. Lists use square brackets.",
+                    "Incorrect. Parentheses are commonly used for tuples.",
+                    "Incorrect. Curly braces do not create a list.",
+                    "Incorrect. Angle brackets are not list syntax."
+                ],
+                "question": "Which option creates a Python list?",
+                "text": "Lists are normally written using square brackets [ ].",
+                "title": "List Syntax"
+            },
+            "tupleSyntax": {
+                "answers": [
+                    "(\"red\", \"blue\", \"green\")",
+                    "[\"red\", \"blue\", \"green\"]",
+                    "{\"red\": \"blue\"}",
+                    "<\"red\", \"blue\", \"green\">"
+                ],
+                "feedback": [
+                    "Correct. Tuples are commonly written with parentheses.",
+                    "Incorrect. Square brackets create a list.",
+                    "Incorrect. That is dictionary syntax.",
+                    "Incorrect. Angle brackets are not tuple syntax."
+                ],
+                "question": "Which option represents a tuple?",
+                "text": "Tuples are commonly written with parentheses ( ).",
+                "title": "Tuple Syntax"
+            },
+            "listIndex": {
+                "answers": [
+                    "\"Python\"",
+                    "\"Java\"",
+                    "\"C\"",
+                    "It causes an error because indexes start at 1"
+                ],
+                "feedback": [
+                    "Correct. Index 1 is the second item.",
+                    "Incorrect. Java is index 0.",
+                    "Incorrect. C is index 2.",
+                    "Incorrect. Python indexes start at 0."
+                ],
+                "question": "What is printed?\n\nlanguages = [\"Java\", \"Python\", \"C\"]\nprint(languages[1])",
+                "text": "Python uses zero-based indexing: the first item is at index 0.",
+                "title": "List Indexes"
+            },
+            "tupleIndex": {
+                "answers": [
+                    "\"blue\"",
+                    "\"red\"",
+                    "\"green\"",
+                    "Tuples cannot be indexed"
+                ],
+                "feedback": [
+                    "Correct. Index 1 is the second tuple element.",
+                    "Incorrect. red is index 0.",
+                    "Incorrect. green is index 2.",
+                    "Incorrect. Tuples can be indexed even though they are immutable."
+                ],
+                "question": "What is printed?\n\ncolors = (\"red\", \"blue\", \"green\")\nprint(colors[1])",
+                "text": "Tuples support indexing just like lists.",
+                "title": "Tuple Indexes"
+            },
+            "listVsTuple": {
+                "answers": [
+                    "A list can normally be modified; a tuple cannot normally be modified",
+                    "A tuple uses [] and a list uses ()",
+                    "Lists only store numbers",
+                    "Tuples only store strings"
+                ],
+                "feedback": [
+                    "Correct. This is the basic mutability difference.",
+                    "Incorrect. The brackets are reversed.",
+                    "Incorrect. Lists can store different data types.",
+                    "Incorrect. Tuples can also store different data types."
+                ],
+                "question": "Which statement correctly describes a basic difference between a list and a tuple?",
+                "text": "Lists are mutable. Tuples are immutable, meaning their elements cannot normally be reassigned after creation.",
+                "title": "Lists vs. Tuples"
+            }
+        }
+    },
+    "Conditionals": {
+        "title": "Basic Conditionals",
+        "questions": {
+            "ifEquality": {
+                "answers": [
+                    "Access granted",
+                    "Nothing",
+                    "18",
+                    "It causes an error"
+                ],
+                "feedback": [
+                    "Correct. The condition is True.",
+                    "Incorrect. 18 == 18 is True.",
+                    "Incorrect. The code prints the message.",
+                    "Incorrect. == is valid in a condition."
+                ],
+                "question": "What is printed?\n\nage = 18\nif age == 18:\n    print(\"Access granted\")",
+                "text": "The indented block runs when the if condition is True.",
+                "title": "Equality in an if"
+            },
+            "ifAssignmentTrap": {
+                "answers": [
+                    "It causes a syntax error",
+                    "Adult",
+                    "18",
+                    "Python treats = exactly like =="
+                ],
+                "feedback": [
+                    "Correct. = is not the normal equality comparison operator in an if condition.",
+                    "Incorrect. The condition is written incorrectly.",
+                    "Incorrect. The program does not print the value.",
+                    "Incorrect. = assigns and == compares."
+                ],
+                "question": "What happens?\n\nage = 18\nif age = 18:\n    print(\"Adult\")",
+                "text": "A classic beginner trap is writing = when the intention is to compare with ==.",
+                "title": "The = vs. == Trap"
+            },
+            "greaterEqual": {
+                "answers": [
+                    "True",
+                    "False",
+                    "\"True\"",
+                    "It causes an error"
+                ],
+                "feedback": [
+                    "Correct. 20 is greater than or equal to 18.",
+                    "Incorrect. The comparison is true.",
+                    "Incorrect. The result is a Boolean, not a string.",
+                    "Incorrect. >= is a valid comparison operator."
+                ],
+                "question": "What is the result?\n\n20 >= 18",
+                "text": "Comparison expressions return Boolean values such as True or False.",
+                "title": "Comparison Operators"
+            },
+            "ifElse": {
+                "answers": [
+                    "Not enough",
+                    "Enough",
+                    "10",
+                    "Nothing"
+                ],
+                "feedback": [
+                    "Correct. The if condition is False, so else runs.",
+                    "Incorrect. 10 is not at least 15.",
+                    "Incorrect. The code prints text.",
+                    "Incorrect. The else block runs."
+                ],
+                "question": "What is printed?\n\npoints = 10\nif points >= 15:\n    print(\"Enough\")\nelse:\n    print(\"Not enough\")",
+                "text": "An else block runs when the if condition is False.",
+                "title": "Using else"
+            },
+            "stringCondition": {
+                "answers": [
+                    "Correct",
+                    "Wrong",
+                    "PYTHON",
+                    "It causes an error"
+                ],
+                "feedback": [
+                    "Correct. upper() returns PYTHON, so the comparison is True.",
+                    "Incorrect. The uppercase comparison matches.",
+                    "Incorrect. PYTHON is compared, but Correct is printed.",
+                    "Incorrect. Strings can be compared with ==."
+                ],
+                "question": "What is printed?\n\nlanguage = \"python\"\nif language.upper() == \"PYTHON\":\n    print(\"Correct\")\nelse:\n    print(\"Wrong\")",
+                "text": "A string method can be used inside a condition before comparing its result.",
+                "title": "Strings Inside Conditions"
+            }
+        }
+    },
+    "PythonTraps": {
+        "title": "Python: Small Traps",
+        "questions": {
+            "inlineComment": {
+                "answers": [
+                    "10",
+                    "10 # points earned",
+                    "points earned",
+                    "It causes an error"
+                ],
+                "feedback": [
+                    "Correct. The comment is ignored.",
+                    "Incorrect. The comment is not part of the value.",
+                    "Incorrect. Python ignores that comment.",
+                    "Incorrect. Comments may follow valid code."
+                ],
+                "question": "What is printed?\n\nscore = 10  # points earned\nprint(score)",
+                "text": "A # may begin a comment after valid code. Only the code before it executes.",
+                "title": "Inline Comments"
+            },
+            "fExpression": {
+                "answers": [
+                    "Total: 5",
+                    "Total: {2 + 3}",
+                    "Total: 2 + 3",
+                    "It causes an error because f-strings only accept variables"
+                ],
+                "feedback": [
+                    "Correct. The expression inside braces is evaluated.",
+                    "Incorrect. The f-string processes the braces.",
+                    "Incorrect. Python evaluates 2 + 3.",
+                    "Incorrect. f-strings can contain expressions."
+                ],
+                "question": "What is printed?\n\nprint(f\"Total: {2 + 3}\")",
+                "text": "F-strings can evaluate simple expressions inside { }.",
+                "title": "Expressions in f-Strings"
+            },
+            "formatMethod": {
+                "answers": [
+                    "Hello Luis",
+                    "Hello {}",
+                    "Hello name",
+                    "format(\"Hello Luis\")"
+                ],
+                "feedback": [
+                    "Correct. format() replaces {} with the supplied value.",
+                    "Incorrect. The placeholder is replaced.",
+                    "Incorrect. The value Luis is inserted.",
+                    "Incorrect. That is not the returned string."
+                ],
+                "question": "What is the result?\n\nname = \"Luis\"\n\"Hello {}\".format(name)",
+                "text": "The format() method replaces {} placeholders with supplied values.",
+                "title": "Using format()"
+            },
+            "quotesComparison": {
+                "answers": [
+                    "Both create the same string value",
+                    "The first is a string and the second is a tuple",
+                    "Only double quotes are valid in Python",
+                    "Only single quotes are valid in Python"
+                ],
+                "feedback": [
+                    "Correct. Both forms create the string Python.",
+                    "Incorrect. Double quotes do not create a tuple.",
+                    "Incorrect. Python accepts both.",
+                    "Incorrect. Python accepts both."
+                ],
+                "question": "What is true about these two expressions?\n\n'Python'\n\"Python\"",
+                "text": "Python strings can use either single or double quotation marks.",
+                "title": "Single vs. Double Quotes"
+            },
+            "printVariableVsText": {
+                "answers": [
+                    "Ana",
+                    "name",
+                    "\"name\"",
+                    "It causes an error"
+                ],
+                "feedback": [
+                    "Correct. print(name) prints the value stored in name.",
+                    "Incorrect. That would happen with print(\"name\").",
+                    "Incorrect. Quotation marks are not printed here.",
+                    "Incorrect. The variable exists."
+                ],
+                "question": "What is printed?\n\nname = \"Ana\"\nprint(name)",
+                "text": "Without quotes, Python treats name as a variable. With quotes, \"name\" would be literal text.",
+                "title": "Variable or Literal Text?"
+            }
+        }
+    }
+}
